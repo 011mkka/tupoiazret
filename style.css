@@ -1,0 +1,170 @@
+/* Общие настройки экрана */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #1a1a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+    /* Убирает выделение текста и серые квадраты при тапе на телефоне */
+    -webkit-tap-highlight-color: transparent; 
+    user-select: none;
+}
+
+.game-container {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+}
+
+/* Игровая сцена — теперь адаптируется под размер экрана телефона */
+.stage {
+    position: relative;
+    background: #2a2a2a;
+    border: 4px solid #3a3a3a;
+    border-radius: 20px;
+    height: 75vh; /* Занимает большую часть экрана по высоте */
+    max-height: 500px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden; /* Чтобы текст не вылетал за границы сцены на экран телефона */
+}
+
+/* Контейнеры персонажей */
+.character-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+/* Таблички над головами */
+.status-tag {
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.aklai-tag {
+    background: #ff4081;
+    box-shadow: 0 0 10px #ff4081;
+}
+.azret-tag {
+    background: #555;
+}
+
+/* Конструктор Стикмана */
+.stickman {
+    position: relative;
+    width: 60px;
+    height: 150px;
+}
+
+.stickman .head {
+    width: 30px;
+    height: 30px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    position: absolute;
+    left: 15px;
+    top: 0;
+}
+
+.stickman .torso {
+    width: 4px;
+    height: 60px;
+    background: #fff;
+    position: absolute;
+    left: 28px;
+    top: 34px;
+}
+
+.stickman .arm, .stickman .leg {
+    position: absolute;
+    background: #fff;
+    width: 4px;
+}
+
+/* Стили Акылай */
+.aklai .head { border-color: #ff4081; background: #fff; }
+.aklai .torso, .aklai .arm, .aklai .leg { background: #ff4081; }
+.aklai .left-arm { height: 40px; left: 15px; top: 38px; transform: rotate(30deg); }
+.aklai .right-arm { height: 40px; left: 41px; top: 38px; transform: rotate(-30deg); }
+.aklai .left-leg { height: 50px; left: 18px; top: 92px; transform: rotate(15deg); }
+.aklai .right-leg { height: 50px; left: 38px; top: 92px; transform: rotate(-15deg); }
+
+/* Стили Азрета */
+.azret .head { border-color: #ffeb3b; transform: translateY(3px); }
+.azret .left-arm { height: 45px; left: 20px; top: 42px; transform: rotate(15deg); }
+.azret .right-arm { height: 45px; left: 36px; top: 42px; transform: rotate(-15deg); }
+.azret .left-leg { height: 50px; left: 22px; top: 92px; transform: rotate(5deg); }
+.azret .right-leg { height: 50px; left: 34px; top: 92px; transform: rotate(-5deg); }
+
+/* Тряска Азрета */
+.shake {
+    animation: shakeAnim 0.2s ease-in-out;
+}
+@keyframes shakeAnim {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px) rotate(-3deg); }
+    75% { transform: translateX(8px) rotate(3deg); }
+    100% { transform: translateX(0); }
+}
+
+/* ВЫЛЕТАЮЩИЙ ТЕКСТ (Сделали анимацию 3.5 секунды вместо 1.5) */
+.apology-popup {
+    position: absolute;
+    background: #fff;
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 13px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    pointer-events: none;
+    z-index: 10;
+    /* Длительность изменена на 3.5s, чтобы текст плавно летел дольше */
+    animation: floatUpAndLeft 3.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; 
+}
+
+/* Траектория полета: текст медленно поднимается и летит к Аклай */
+@keyframes floatUpAndLeft {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.6);
+    }
+    10% {
+        opacity: 1;
+        transform: translate(-15px, -30px) scale(1);
+    }
+    80% {
+        opacity: 1; /* Текст долго держится видимым */transform: translate(-90px, -120px) scale(1);
+    }
+    100% {
+        opacity: 0; /* И только в самый разгар конца исчезает */
+        transform: translate(-130px, -160px) scale(0.8);
+    }
+}
+
+/* Подсказка */
+.hint {
+    margin-top: 15px;
+    font-size: 15px;
+    color: #888;
+}

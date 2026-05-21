@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Игра: Азрет просит прощения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="stage">
+            
+            <div class="character-wrapper aklai-wrapper">
+                <div class="status-tag aklai-tag">✨ Ахуенная Акылай ✨</div>
+                <div class="stickman aklai">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arm left-arm"></div>
+                    <div class="arm right-arm"></div>
+                    <div class="leg left-leg"></div>
+                    <div class="leg right-leg"></div>
+                </div>
+            </div>
+
+            <div class="character-wrapper azret-wrapper" id="azretBtn">
+                <div class="status-tag azret-tag">🤡 Тупой Азрет</div>
+                <div class="stickman azret">
+                    <div class="head"></div>
+                    <div class="torso"></div>
+                    <div class="arm left-arm"></div>
+                    <div class="arm right-arm"></div>
+                    <div class="leg left-leg"></div>
+                    <div class="leg right-leg"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hint">Тапни на Азрета, чтобы он извинился! 👇</div>
+    </div>
+
+    <script>
+        // Массив с фразами извинений
+        const apologies = [
+            "Акылай, прости меня тупого! 😭",
+            "Я был не прав, ты самая лучшая! ✨",
+            "Извини меня! 🙏",
+            "Мой косяк, Акылай! 🤡",
+            "Ты ахуенная, а я дурак! 💔",
+            "Больше так не буду, честно! 🥺",
+            "Акылай, ты топ, я дно!"
+        ];
+
+        const azretBtn = document.getElementById('azretBtn');
+        const stage = document.querySelector('.stage');
+
+        // Функция обработки извинения (работает и на ПК, и на телефонах)
+        function triggerApology(e) {
+            // Предотвращаем двойное срабатывание на мобилках (и click, и touch)
+            e.preventDefault(); 
+
+            // Эффект тряски Азрета при клике/тапе
+            azretBtn.classList.add('shake');
+            setTimeout(() => azretBtn.classList.remove('shake'), 200);
+
+            // Выбираем случайную фразу
+            const randomText = apologies[Math.floor(Math.random() * apologies.length)];
+
+            // Создаем элемент для вылетающего текста
+            const popup = document.createElement('div');
+            popup.classList.add('apology-popup');
+            popup.innerText = randomText;
+
+            // Находим координаты Азрета, чтобы пустить текст от него
+            const rect = azretBtn.getBoundingClientRect();
+            const stageRect = stage.getBoundingClientRect();
+
+            // Позиционируем текст чуть выше головы Азрета
+            popup.style.left = (rect.left - stageRect.left + 10) + 'px';
+            popup.style.top = (rect.top - stageRect.top - 40) + 'px';
+
+            stage.appendChild(popup);
+
+            // ТЕПЕРЬ ТЕКСТ ИСЧЕЗАЕТ ЧЕРЕЗ 3.5 СЕКУНДЫ (было 1.5)
+            setTimeout(() => {
+                popup.remove();
+            }, 3500);
+        }
+
+        // Слушаем и нажатие пальцем (для телефонов), и клик мышки (для ПК)
+        azretBtn.addEventListener('touchstart', triggerApology, { passive: false });
+        azretBtn.addEventListener('click', triggerApology);
+    </script>
+</body>
+</html>
+
